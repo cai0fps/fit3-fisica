@@ -4,58 +4,41 @@ Suíte completa de **Física** em C nativo (**`.f3x`**) para o **Samsung Galaxy 
 
 | Ícone | App | Arquivo | O que faz |
 |---|---|---|---|
-| ![FisicaBook](apps/fisica-book/icon.png) | **FisicaBook** | [`dist/fisica_book.f3x`](dist/fisica_book.f3x) | Formulário completo com **198 fórmulas** em **28 subtópicos** (Física 1, 2, 3, 4 e Moderna) |
+| ![FisicaBook](apps/fisica-book/icon.png) | **FisicaBook v2** | [`dist/fisica_book.f3x`](dist/fisica_book.f3x) | Formulário com **198 fórmulas** (notação matemática real + **resumo de aplicação** ao tocar em cada card!) |
+| ![FisicaDia](apps/fisica-dia/icon.png) | **FisicaDia** | [`dist/fisica_dia.f3x`](dist/fisica_dia.f3x) | **80 fenômenos do dia a dia** explicados nas 5 Físicas (gelo boiar, geladeira, calor→frio, GPS/Einstein, arco-íris...) |
 | ![FisicaPro](apps/fisica-pro/icon.png) | **FisicaPro** | [`dist/fisica_pro.f3x`](dist/fisica_pro.f3x) | **6 laboratórios visuais animados** com ícones LVGL `40×40` embutidos |
 | ![FisicaHub](apps/fisica-hub/icon.png) | **FisicaHub** | [`dist/fisica_hub.f3x`](dist/fisica_hub.f3x) | **16 calculadoras, conversores e cronômetros** de laboratório |
 
 ---
 
-## 1. `FisicaBook` — Formulário Completo (198 Fórmulas)
-Navegação em 3 níveis com ícones `36×36` por área e gesto *Voltar* em cada etapa:
-- **Física 1 — Mecânica (45 fórmulas):** Cinemática, Mov. Circular, Dinâmica, Trabalho & Energia, Impulso & Momento, Gravitação & Estática.
-- **Física 2 — Fluidos, Termo & Ondas (45 fórmulas):** Hidrostática, Hidrodinâmica, Termometria & Dilatação, Calorimetria & Gases, Termodinâmica, MHS & Ondas.
-- **Física 3 — Eletromagnetismo (45 fórmulas):** Eletrostática, Trabalho & Campo, Circuitos / Ohm, Resistores & Capacitores, Magnetismo, Indução & CA.
-- **Física 4 — Óptica & Ondas EM (30 fórmulas):** Espelhos / Gauss, Refração / Snell, Lentes Esféricas, Óptica Física (Young / Malus / Brewster), Ondas EM.
-- **Física Moderna — Relatividade & Quântica (33 fórmulas):** Relatividade Especial, Fótons & Fotoelétrico, Quanta & Bohr, Radiação Térmica (Wien / Stefan), Física Nuclear.
+## 1. `FisicaBook v2` — Formulário + Resumo de Aplicação (198 Fórmulas)
+- Fonte LVGL própria baseada no **Roboto Medium (Apache-2.0)** com sobrescritos (`² ³ ⁴`), subscritos (`₀ ₁ ₂`), letras gregas (`Δ π λ ω θ ρ μ ε γ σ Φ`) e acentuação completa em português.
+- Compressão **BPE** sem perdas e **auditoria automática de largura em pixels** para nenhuma fórmula quebrar linha.
+- **Toque em qualquer fórmula** para abrir o resumo prático explicando **o que significa, variáveis e quando aplicar**!
+- **5 áreas / 28 subtópicos:** Física 1 (Mecânica), Física 2 (Fluidos, Termo & Ondas), Física 3 (Eletromagnetismo), Física 4 (Óptica & EM) e Física Moderna (Relatividade & Quântica).
 
-## 2. `FisicaPro` — 6 Laboratórios Visuais Interativos
-1. **Empuxo (Arquimedes):** tanque visual com superfície iluminada, cubo que flutua/afunda conforme `%` submersa e empuxo real atuante ($E = P$ flutuando, $E = E_{\max}$ submerso).
-2. **Dilatação Térmica ($\Delta L = L_0 \cdot \alpha \cdot \Delta T$):** barra metálica com zona de expansão, régua graduada e medidor térmico.
-3. **Refração (Lei de Snell):** traçado de raio entre *Ar, Água, Vidro e Diamante* com detecção visual de **Reflexão Total Interna**.
-4. **Órbitas & Satélites (Kepler):** satélite orbitando a Terra ao vivo (*ISS, Hubble, LEO, MEO, GPS, GEO*) com velocidade orbital e período.
-5. **Relatividade (Lorentz $\gamma$):** contração visual do comprimento na tela (`10% c` até `99% c`) + dilatação do tempo.
-6. **Ondas & Decibéis (`dB`):** equalizador animado de 9 barras + atenuação pela distância (`-6 dB` ao dobrar).
+## 2. `FisicaDia` — Física no Dia a Dia (80 Fenômenos)
+- **16 explicações em cada uma das 5 Físicas** (4 páginas por matéria), sempre acompanhadas da lei ou fórmula-chave no rodapé.
+- Inclui: *Por que o gelo boia?*, *Como a geladeira funciona?*, *Por que o calor vai pro frio?*, *Navio de aço boia?*, *Canudinho puxa suco?*, *Eco vs Reverberação*, *Chuveiro elétrico*, *Carregador sem fio*, *Por que o céu é azul?*, *GPS usa Einstein!*, *Memória SSD (Efeito Túnel)*, *Trem Maglev* e muito mais.
 
-## 3. `FisicaHub` — 16 Calculadoras & Utilitários de Lab
-- **Menu 1/3:** `Temp C/F/K` (com leitura direta da temperatura interna da bateria), `Unidades` (Velocidade, Pressão, Energia), `Lab Timer` (Queda Livre + Pêndulo por toque), `Espectro nm` (`400–700 nm` com cor RGB565 real, THz e eV), `Constantes & Lei de Ohm`.
-- **Menu 2/3:** `Trovão / Som` (`d = 343·t`), `Pêndulo Simples` (arco circular real com fio ancorado no pivô), `Resistor` (código de cores), `Energia Ec / Ep`, `Gravidade nos Planetas`, `Efeito Doppler`.
-- **Menu 3/3:** `Lançamento Oblíquo` (parábola + alcance + $H_{\max}$), `Calorimetria`, `Óptica de Gauss`, `Gases Ideais (PV=nRT)`, `Resistores Série / Paralelo`.
+## 3. `FisicaPro` — 6 Laboratórios Visuais Interativos
+1. **Empuxo (Arquimedes)** — tanque visual + cubo flutuando/afundando + empuxo real atuante.
+2. **Dilatação Térmica** — barra expansível + régua graduada + medidor térmico.
+3. **Refração (Lei de Snell)** — traçado de raio + Reflexão Total Interna.
+4. **Órbitas & Satélites (Kepler)** — satélite orbitando a Terra ao vivo (*ISS → GEO*).
+5. **Relatividade (Lorentz $\gamma$)** — contração visual do comprimento + dilatação do tempo.
+6. **Ondas & Decibéis (`dB`)** — equalizador animado de 9 barras + atenuação pela distância.
+
+## 4. `FisicaHub` — 16 Calculadoras & Utilitários de Lab
+- **Menu 1/3:** `Temp C/F/K` (lê temperatura interna da bateria), `Unidades`, `Lab Timer` (Queda Livre + Pêndulo), `Espectro nm`, `Constantes & Lei de Ohm`.
+- **Menu 2/3:** `Trovão / Som`, `Pêndulo Simples` (arco circular real), `Resistor` (faixas de cor), `Energia Ec/Ep`, `Planetas`, `Doppler`.
+- **Menu 3/3:** `Lançamento Oblíquo`, `Calorimetria`, `Óptica Gauss`, `Gases PV=nRT`, `Resistores Série/Paralelo`.
 
 ---
 
 ## Compatibilidade & Instalação
-- **Modelo:** Samsung Galaxy Fit 3 (`SM-R390`)
-- **Firmware:** **`R390XXU0AZA3`** (requisito do `fit3-toolkit`)
-- **Como instalar:**
-  1. Baixe os arquivos `.f3x` na aba **[Releases](../../releases)** (ou na pasta [`dist/`](dist/)) e confira os hashes em [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt).
-  2. Copie para o seu celular Android e abra o app **`fit3-toolkit`** → aba **Apps** → instale cada `.f3x` via Bluetooth (~1 segundo por app).
-
-## Como compilar do código-fonte
-Requisitos: [yksen/fit3-toolkit](https://github.com/yksen/fit3-toolkit), `arm-none-eabi-gcc` e Python 3 (`numpy`, `Pillow`).
-
-```bash
-# FisicaBook
-CPATH=apps/fisica-book python3 -I <fit3-toolkit>/src/f3x/build_f3x.py \
-  apps/fisica-book/fisica_book.c dist/fisica_book.f3x --name "FisicaBook" --icon apps/fisica-book/icon.png
-
-# FisicaPro
-CPATH=apps/fisica-pro python3 -I <fit3-toolkit>/src/f3x/build_f3x.py \
-  apps/fisica-pro/fisica_pro.c dist/fisica_pro.f3x --name "FisicaPro" --icon apps/fisica-pro/icon.png
-
-# FisicaHub
-python3 -I <fit3-toolkit>/src/f3x/build_f3x.py \
-  apps/fisica-hub/fisica_hub.c dist/fisica_hub.f3x --name "FisicaHub" --icon apps/fisica-hub/icon.png
-```
+- **Modelo:** Samsung Galaxy Fit 3 (`SM-R390`) | **Firmware:** `R390XXU0AZA3` (`fit3-toolkit`)
+- Baixe os `.f3x` em **[Releases](../../releases)** (ou [`dist/`](dist/)), copie para o Android e instale pelo app **`fit3-toolkit`** (aba **Apps**).
 
 ## Aviso & Licença
-Projeto experimental e independente, sem vínculo com a Samsung. Apps `.f3x` executam código nativo sem *sandbox* — use por sua conta e risco. Licenciado sob **Apache License 2.0** ([`LICENSE`](LICENSE)).
+Projeto experimental e independente, sem vínculo com a Samsung. Apps `.f3x` executam código nativo sem *sandbox*. Licenciado sob **Apache License 2.0** ([`LICENSE`](LICENSE)).
