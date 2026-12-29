@@ -1,0 +1,114 @@
+import os, sys, math
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, r"C:\Users\caiok\.gemini\antigravity\scratch\fit3-battery-temp\toolkit\src\assets")
+import mkicon
+
+ROOT = r"C:\Users\caiok\.gemini\antigravity\scratch\fit3-fisica-pro"
+
+def to_i4_c(name, im, size=40):
+    im = im.resize((size, size), Image.Resampling.LANCZOS).convert("RGBA")
+    arr = np.asarray(im).astype(int)
+    blob = mkicon.encode_indexed4(arr[..., :3], arr[..., 3])
+    hdr = 9 | (size << 10) | (size << 21)  # LV_IMG_CF_INDEXED_4BIT
+    lines = [f"static const u8 {name}_data[{len(blob)}] __attribute__((aligned(4))) = {{"]
+    for i in range(0, len(blob), 16):
+        chunk = ", ".join(f"0x{b:02x}" for b in blob[i:i+16])
+        lines.append(f"    {chunk},")
+    lines.append("};")
+    lines.append(f"static const Icon {name} = {{ {hdr}u, {len(blob)}u, {name}_data, 0 }};")
+    return "\n".join(lines), len(blob)
+
+def ico_empuxo(sz=128):
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 6, sz-7, sz-7], radius=28, fill=(20, 34, 54, 255), outline=(72, 178, 255, 255), width=5)
+    d.rounded_rectangle([18, 60, sz-19, sz-18], radius=14, fill=(32, 138, 232, 255))
+    d.rectangle([18, 60, sz-19, 74], fill=(74, 182, 255, 255))
+    d.rounded_rectangle([40, 34, 88, 80], radius=10, fill=(255, 180, 56, 255), outline=(255, 245, 225, 255), width=4)
+    return im
+
+def ico_dilatacao(sz=128):
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 6, sz-7, sz-7], radius=28, fill=(40, 26, 28, 255), outline=(255, 142, 66, 255), width=5)
+    d.rounded_rectangle([24, 22, 42, 82], radius=9, outline=(245, 248, 255, 255), width=4, fill=(40, 48, 60, 255))
+    d.ellipse([18, 72, 48, 102], fill=(240, 78, 58, 255), outline=(245, 248, 255, 255), width=4)
+    d.rectangle([30, 44, 36, 80], fill=(240, 78, 58, 255))
+    d.rounded_rectangle([56, 50, 90, 78], radius=6, fill=(145, 170, 195, 255))
+    d.rounded_rectangle([88, 50, 110, 78], radius=6, fill=(255, 96, 58, 255))
+    return im
+
+def ico_snell(sz=128):
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 6, sz-7, sz-7], radius=28, fill=(22, 28, 48, 255), outline=(170, 130, 255, 255), width=5)
+    # Lower refractive glass block
+    d.rounded_rectangle([18, 64, sz-19, sz-18], radius=12, fill=(48, 110, 190, 255))
+    # Normal dashed line
+    for y in range(22, 108, 12):
+        d.line([(64, y), (64, y+6)], fill=(170, 185, 210, 255), width=3)
+    # Incident yellow laser ray + bent cyan ray
+    d.line([(24, 24), (64, 64)], fill=(255, 230, 80, 255), width=7)
+    d.line([(64, 64), (86, 106)], fill=(90, 240, 255, 255), width=7)
+    return im
+
+def ico_kepler(sz=128):
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 6, sz-7, sz-7], radius=28, fill=(14, 20, 38, 255), outline=(80, 220, 180, 255), width=5)
+    # Orbit ring
+    d.ellipse([20, 26, 108, 102], outline=(110, 160, 220, 255), width=4)
+    # Earth
+    d.ellipse([44, 44, 84, 84], fill=(42, 145, 245, 255), outline=(150, 225, 255, 255), width=3)
+    d.ellipse([52, 50, 68, 66], fill=(70, 205, 120, 255))
+    # Satellite dot on orbit
+    d.ellipse([94, 44, 112, 62], fill=(255, 210, 75, 255), outline=(255, 255, 255, 255), width=3)
+    return im
+
+def ico_lorentz(sz=128):
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 6, sz-7, sz-7], radius=28, fill=(32, 20, 46, 255), outline=(235, 110, 255, 255), width=5)
+    # Rest bar (wide)
+    d.rounded_rectangle([22, 32, 106, 52], radius=8, fill=(130, 145, 175, 255))
+    # Contracted relativistic bar (short + glowing cyan/violet + speed streaks)
+    d.line([(20, 82), (44, 82)], fill=(180, 110, 255, 255), width=5)
+    d.line([(26, 94), (44, 94)], fill=(180, 110, 255, 255), width=4)
+    d.rounded_rectangle([48, 72, 92, 98], radius=9, fill=(100, 230, 255, 255), outline=(255, 255, 255, 255), width=3)
+    return im
+
+def ico_decibel(sz=128):
+    im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([6, 6, sz-7, sz-7], radius=28, fill=(24, 36, 30, 255), outline=(90, 230, 130, 255), width=5)
+    bars = [(24, 72, (80, 220, 120, 255)), (44, 52, (80, 220, 120, 255)),
+            (64, 34, (255, 210, 70, 255)), (84, 24, (255, 110, 65, 255))]
+    for x, top, col in bars:
+        d.rounded_rectangle([x, top, x+14, 102], radius=5, fill=col)
+    return im
+
+icons = [
+    ("ICO_EMP", ico_empuxo()),
+    ("ICO_DIL", ico_dilatacao()),
+    ("ICO_SNL", ico_snell()),
+    ("ICO_KEP", ico_kepler()),
+    ("ICO_LOR", ico_lorentz()),
+    ("ICO_DB",  ico_decibel()),
+]
+
+out_blocks = []
+total = 0
+for name, im in icons:
+    c_str, sz = to_i4_c(name, im, 40)
+    out_blocks.append(c_str)
+    total += sz
+
+hdr_path = os.path.join(ROOT, "fisica_pro_assets.h")
+with open(hdr_path, "w", encoding="ascii") as f:
+    f.write("/* Auto-generated by make_assets.py - 6 LVGL indexed 4-bit 40x40 icons */\n")
+    f.write("#ifndef FISICA_PRO_ASSETS_H\n#define FISICA_PRO_ASSETS_H\n\n")
+    f.write("\n\n".join(out_blocks) + "\n\n#endif\n")
+
+print(f"Generated 6 icons ({total} bytes total) -> {hdr_path}")
