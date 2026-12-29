@@ -1,0 +1,13 @@
+# Build artifacts & local toolchains
+toolchain/
+toolkit/
+local/
+*.o
+*.elf
+*.ld
+*.bin
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
