@@ -99,7 +99,7 @@ icons = [
 blocks = []
 tot = 0
 for nm, img in icons:
-    s, b = to_i4_c(nm, img, 36)
+    s, b = to_i4_c(nm, img, 28)
     blocks.append(s)
     tot += b
 
